@@ -436,7 +436,7 @@
                     </div>
                 </div>
 
-                <a data-id="50" href="#assessment" id="cta-assessment-o5p6" class="nav-scroll-link inline-flex items-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-all text-sm md:text-base shadow-lg shadow-emerald-500/20">
+                <a data-id="50" href="https://silent-killers-no-more.web.app/hmm/assessment" id="cta-assessment-o5p6" class="inline-flex items-center gap-2 px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-all text-sm md:text-base shadow-lg shadow-emerald-500/20">
                     <i data-id="51" data-lucide="clipboard-check" class="w-5 h-5"></i>
                     Take the Assessment
                 </a>
@@ -1167,6 +1167,8 @@
 
         // Start Quiz
         document.getElementById('start-quiz-btn-e1f2').addEventListener('click', function () {
+            // The assessment now lives on Silent Killers No More (results, plan, tracking).
+            window.location.href = 'https://silent-killers-no-more.web.app/hmm/assessment'; return;
             quizIntro.classList.add('hidden');
             quizQuestions.classList.remove('hidden');
             currentQuestion = 0;
