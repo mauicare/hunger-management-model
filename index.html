@@ -1165,6 +1165,21 @@
         var progressPct = document.getElementById('progress-pct-k7l8');
         var progressFill = document.getElementById('progress-fill-m9n0');
 
+        // Results returned from Silent Killers No More (#hmm-result=<answers>).
+        // The part after # never leaves the browser, so answers are not sent to any server.
+        (function () {
+            var m = location.hash.match(/hmm-result=([0-3]{10,12})/);
+            if (!m) return;
+            answers = m[1].slice(0, 10).split('').map(Number);
+            quizIntro.classList.add('hidden');
+            showResults();
+            var note = document.createElement('p');
+            note.className = 'text-sm text-slate-400 text-center mt-6';
+            note.innerHTML = 'Your full plan, Fireplace listening path and tracking are on <a class="text-emerald-400 underline" href="https://silent-killers-no-more.web.app/hmm/results">Silent Killers No More</a>.';
+            quizResults.appendChild(note);
+            setTimeout(function () { var a = document.getElementById('assessment'); if (a) a.scrollIntoView(); }, 300);
+        })();
+
         // Start Quiz
         document.getElementById('start-quiz-btn-e1f2').addEventListener('click', function () {
             // The assessment now lives on Silent Killers No More (results, plan, tracking).
